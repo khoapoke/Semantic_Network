@@ -1,0 +1,57 @@
+[
+  {
+    "listVar": [  
+      "alpha_qua",
+      "beta_qua",
+      "delta_qua",
+      "gamma_qua",
+      "a_qua",
+      "b_qua",
+      "c_qua",
+      "d_qua",
+      "p_qua",
+      "s_qua",
+      "d1_qua",
+      "d2_qua"
+    ],
+    "result": {     
+      "r1": {
+        "Calcu": "alpha_qua + beta_qua + delta_qua + gamma_qua- 2*pi=0",
+        "List": ["alpha_qua", "beta_qua", "delta_qua","gamma_qua"]
+      },
+      "r2": {
+        "Calcu": "p_qua=(a_qua+b_qua+c_qua+d_qua)/2",
+        "List": ["a_qua", "b_qua", "c_qua","d_qua","p_qua"]
+      },
+      "r3": {
+        "Calcu": "s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((alpha_qua+delta_qua)/2),2))",
+        "List": ["alpha_qua","delta_qua","a_qua","b_qua","c_qua","d_qua","p_qua","s_qua"]
+      }, 
+      "r4": {
+       "Calcu": "s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((beta_qua+gamma_qua)/2),2))",
+        "List": ["beta_qua","gamma_qua","a_qua","b_qua","c_qua","d_qua","p_qua","s_qua"]
+      },
+      "r5": {
+        "Calcu": "d1_qua=sqrt(pow(a_qua,2)+pow(d_qua,2)-2*a_qua*d_qua*cos(alpha_qua))",
+        "List": ["d1_qua", "a_qua", "d_qua", "alpha_qua"]
+      },
+      "r6": {
+         "Calcu": "d1_qua=sqrt(pow(b_qua,2)+pow(c_qua,2)-2*b_qua*c_qua*cos(delta_qua))",
+        "List": ["d1_qua", "b_qua", "c_qua", "delta_qua"]
+      },
+      "r7": {
+         "Calcu": "d2_qua=sqrt(pow(a_qua,2)+pow(b_qua,2)-2*a_qua*b_qua*cos(beta_qua))",
+        "List": ["d2_qua", "a_qua", "b_qua", "beta_qua"]
+      },
+      "r8": {
+         "Calcu": "d2_qua=sqrt(pow(d_qua,2)+pow(c_qua,2)-2*d_qua*c_qua*cos(gamma_qua))",
+        "List": ["d2_qua", "d_qua", "c_qua", "gamma_qua"]
+      }
+    }
+  }
+]
+
+
+
+
+

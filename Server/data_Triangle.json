@@ -1,0 +1,51 @@
+[
+  {
+    "listVar": [
+      "alpha_tri",
+      "beta_tri",
+      "delta_tri",
+      "a_tri",
+      "b_tri",
+      "c_tri",
+      "p_tri",
+      "s_tri",
+      "ha_tri",
+      "hb_tri",
+      "hc_tri"
+    ],
+    "result": {
+      "r1": {
+        "Calcu": "alpha_tri + beta_tri + delta_tri - pi=0",
+        "List": ["alpha_tri", "beta_tri", "delta_tri"]
+      },
+      "r2": {
+        "Calcu": "a_tri/sin(alpha_tri)=b_tri/sin(beta_tri)",
+        "List": ["a_tri", "alpha_tri", "b_tri", "beta_tri"]
+      },
+      "r3": {
+        "Calcu": "b_tri/sin(beta_tri)=c_tri/sin(delta_tri)",
+        "List": ["b_tri", "beta_tri", "c_tri", "delta_tri"]
+      },
+      "r4": {
+        "Calcu": "p_tri=(a_tri+b_tri+c_tri)/2",
+        "List": ["p_tri", "a_tri", "b_tri", "c_tri"]
+      },
+      "r5": {
+        "Calcu": "s_tri=sqrt(p_tri*(p_tri-a_tri)*(p_tri-b_tri)*(p_tri-c_tri))",
+        "List": ["s_tri", "p_tri", "a_tri", "b_tri", "c_tri"]
+      },
+      "r6": {
+        "Calcu": "s_tri=(ha_tri*a_tri)/2",
+        "List": ["s_tri", "ha_tri", "a_tri"]
+      },
+      "r7": {
+        "Calcu": "s_tri=(hb_tri*b_tri)/2",
+        "List": ["s_tri", "hb_tri", "b_tri"]
+      },
+      "r8": {
+        "Calcu": "s_tri=(hc_tri*c_tri)/2",
+        "List": ["s_tri", "hc_tri", "c_tri"]
+      }
+    }
+  }
+]
