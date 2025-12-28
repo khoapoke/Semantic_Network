@@ -1,0 +1,50 @@
+
+# Ma trận, danh sách các công thức và danh sách biến nên định dạng giống ở trên
+# # đầu vào của các góc phải là số pi
+
+
+
+# r1=SmartEquation("alpha_tri + beta_tri + delta_tri- pi=0")
+# r2=SmartEquation("a_tri/sin(alpha_tri)=b_tri/sin(beta_tri)")
+# r3=SmartEquation("b_tri/sin(beta_tri)=c_tri/sin(delta_tri)")
+# r4=SmartEquation("p_tri=(a_tri+b_tri+c_tri)/2")
+# r5=SmartEquation("s_tri=sqrt(p_tri*(p_tri-a_tri)*(p_tri-b_tri)*(p_tri-c_tri))")
+# r6=SmartEquation("s_tri=(hc_tri*c_tri)/2")
+
+# matrix=[
+#     [-1,-1,-1,0,0,0,0,0,0], #r1
+#     [-1,-1,0,-1,-1,0,0,0,0], #r2
+#     [0,-1,-1,0,-1,-1,0,0,0], #r3
+#     [0,0,0,-1,-1,-1,-1,0,0], #r4
+#     [0,0,0,-1,-1,-1,-1,-1,0], #r5
+#     [0,0,0,0,0,-1,0,-1,-1]    #r6
+# ]
+# lstFormula=[
+#     {"id":1,"name":r1},
+#     {"id":2,"name":r2},
+#     {"id":3,"name":r3},
+#     {"id":4,"name":r4},
+#     {"id":5,"name":r5},
+#     {"id":6,"name":r6}
+# ]
+
+# lstNameVarable=[
+#     {"id":0,"name":"alpha_tri"},
+#     {"id":1,"name":"beta_tri"},
+#     {"id":2,"name":"delta_tri"},
+#     {"id":3,"name":"a_tri"},
+#     {"id":4,"name":"b_tri"},
+#     {"id":5,"name":"c_tri"},
+#     {"id":6,"name":"p_tri"},
+#     {"id":7,"name":"s_tri"},
+#     {"id":8,"name":"hc_tri"},
+    
+# ]
+
+
+
+
+
+
+
+

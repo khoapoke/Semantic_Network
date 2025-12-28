@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đồ thị công thức tam giác có hướng</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="input-panel">
+      <h2>Nhập công thức</h2>
+      <textarea id="formulas"> </textarea>
+      <!-- 
+        
+======= Triangle =======
+
+alpha_tri + beta_tri + delta_tri - pi=0
+a_tri/sin(alpha_tri)=b_tri/sin(beta_tri)
+b_tri/sin(beta_tri)=c_tri/sin(delta_tri)
+p_tri=(a_tri+b_tri+c_tri)/2
+s_tri=sqrt(p_tri*(p_tri-a_tri)*(p_tri-b_tri)*(p_tri-c_tri))
+s_tri=(ha_tri*a_tri)/2
+s_tri=(hb_tri*b_tri)/2
+s_tri=(hc_tri*c_tri)/2
+
+======= Quadrilateral =======
+
+alpha_qua + beta_qua + delta_qua + gamma_qua- 2*pi=0
+p_qua=(a_qua+b_qua+c_qua+d_qua)/2
+s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((alpha_qua+delta_qua)/2),2))
+s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((beta_qua+gamma_qua)/2),2))
+d1_qua=sqrt(pow(a_qua,2)+pow(d_qua,2)-2*a_qua*d_qua*cos(alpha_qua))
+d1_qua=sqrt(pow(b_qua,2)+pow(c_qua,2)-2*b_qua*c_qua*cos(delta_qua))
+d2_qua=sqrt(pow(a_qua,2)+pow(b_qua,2)-2*a_qua*b_qua*cos(beta_qua))
+d2_qua=sqrt(pow(d_qua,2)+pow(c_qua,2)-2*d_qua*c_qua*cos(gamma_qua))
+
+
+
+-->
+      <button id="drawBtn">Vẽ đồ thị</button>
+      <div class="input-varable"></div>
+      <button id="handleValue">Xử lý</button>
+    </div>
+
+    <div class="graph-panel">
+      <svg id="graph"></svg>
+    </div>
+    <div class="data-panel">
+      <h2>Kết quả xử lý</h2>
+
+      <div id="active-list"></div>
+      <div id="matrix-table"></div>
+    </div>
+    <!-- load index.js as a module; it imports parser.js and d3helpers.js -->
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
