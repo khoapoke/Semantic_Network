@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Test 2 node animation</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+  </head>
+  <body>
+    <button onclick="animateFlow()">Chạy animation</button>
+
+    <svg id="svg" width="400" height="150"></svg>
+
+    <script>
+      const svg = d3.select("#svg");
+
+      // Node A
+      svg
+        .append("circle")
+        .attr("id", "nodeA")
+        .attr("cx", 100)
+        .attr("cy", 75)
+        .attr("r", 20)
+        .style("fill", "#ccc");
+
+      // Node B
+      svg
+        .append("circle")
+        .attr("id", "nodeB")
+        .attr("cx", 300)
+        .attr("cy", 75)
+        .attr("r", 20)
+        .style("fill", "#ccc");
+
+      // Link A -> B
+      svg
+        .append("line")
+        .attr("id", "linkAB")
+        .attr("x1", 120)
+        .attr("y1", 75)
+        .attr("x2", 280)
+        .attr("y2", 75)
+        .style("stroke", "#999")
+        .style("stroke-width", 3);
+
+      // Animation lan màu
+      function animateFlow() {
+        // reset màu
+        d3.selectAll("circle").style("fill", "#ccc");
+        d3.select("#linkAB").style("stroke", "#999");
+
+        // Node A
+        d3.select("#nodeA")
+          .transition()
+          .duration(500)
+          .style("fill", "orange")
+          .on("end", () => {
+            // Link
+            d3.select("#linkAB")
+              .transition()
+              .duration(500)
+              .style("stroke", "orange")
+              .on("end", () => {
+                // Node B
+                d3.select("#nodeB")
+                  .transition()
+                  .duration(500)
+                  .style("fill", "orange");
+              });
+          });
+      }
+    </script>
+  </body>
+</html>
