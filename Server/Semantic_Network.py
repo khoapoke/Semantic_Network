@@ -1,5 +1,41 @@
 import json
 from AutoFormula import SmartEquation,to_rad,to_deg
+import tkinter as tk
+
+def hien_thi_ma_tran(matrix, title="Hiển thị ma trận"):
+    root = tk.Tk()
+    root.title(title)
+
+    # kiểm tra ma trận rỗng
+    if not matrix or not matrix[0]:
+        tk.Label(root, text="Ma trận rỗng").pack(padx=10, pady=10)
+        root.mainloop()
+        return
+
+    rows = len(matrix)
+    cols = len(matrix[0])
+
+    frame = tk.Frame(root, padx=10, pady=10)
+    frame.pack()
+
+    for i in range(rows):
+        for j in range(cols):
+            cell = tk.Label(
+                frame,
+                text=str(matrix[i][j]),
+                width=8,
+                height=2,
+                borderwidth=1,
+                relief="solid",
+                font=("Arial", 11)
+            )
+            cell.grid(row=i, column=j, padx=2, pady=2)
+
+    root.mainloop()
+
+
+
+
 def print_pretty_json(data):
     """
     In dữ liệu JSON với định dạng dễ đọc (thụt đầu dòng 4 khoảng trắng).
