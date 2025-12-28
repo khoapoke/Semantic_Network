@@ -68,19 +68,19 @@ data=[
 
 
 lstVarableKnown=[
-    {"id":0,"name":"alpha_qua","value":90},
-    {"id":1,"name":"beta_qua","value":90},
+    #{"id":0,"name":"alpha_qua","value":90},
+    {"id":1,"name":"beta_qua","value":30},
     {"id":2,"name":"delta_qua","value":90},
     {"id":3,"name":"gamma_qua","value":90},
-    # {"id":4,"name":"a_qua","value":20},
-    # {"id":5,"name":"b_qua","value":200}, #c=45.48
-    # {"id":6,"name":"c_qua","value":20},
-    #  {"id":7,"name":"d_qua","value":200}
-    {"id":10,"name":"d1_qua","value":90},
+    {"id":4,"name":"a_qua","value":20},
+    #{"id":5,"name":"b_qua","value":200}, #c=45.48
+    {"id":6,"name":"c_qua","value":20},
+    {"id":7,"name":"d_qua","value":200}
+    #{"id":10,"name":"d1_qua","value":90},
     
 ]
 
-import math
+
 
 def kiem_tra_tugiac(lstVarableKnown):
     kv = {v["name"]: v["value"] for v in lstVarableKnown}
@@ -114,17 +114,30 @@ def kiem_tra_tugiac(lstVarableKnown):
         if d >= a + b + c - eps: return False, "Cạnh d quá lớn, không thể khép kín tứ giác."
 
     # 4. Kiểm tra mâu thuẫn giữa Cạnh, Góc và Đường chéo (Định luật Cosin)
-    # Kiểm tra d1 (nối đỉnh góc alpha và góc đối diện)
+    # d1 nối đỉnh góc alpha
     if all(x in kv for x in ["d1_qua", "a_qua", "d_qua", "alpha_qua"]):
-        d1_c = math.sqrt(kv["a_qua"]**2 + kv["d_qua"]**2 - 2*kv["a_qua"]*kv["d_qua"]*math.cos(math.radians(kv["alpha_qua"])))
-        if abs(kv["d1_qua"] - d1_c) > 0.1:
-            return False, "Mâu thuẫn giữa d1 và cặp cạnh (a, d) kèm góc alpha."
+        d1_c5 = math.sqrt(kv["a_qua"]**2 + kv["d_qua"]**2 - 2*kv["a_qua"]*kv["d_qua"]*math.cos(math.radians(kv["alpha_qua"])))
+        if abs(kv["d1_qua"] - d1_c5) > 0.1:
+            return False, "Mâu thuẫn: d1 không khớp với cạnh a, d và góc alpha (r5)."
 
-    # Kiểm tra d2 (nối đỉnh góc beta và góc đối diện)
+    # d1 cũng phải khớp với phía bên kia (b, c và góc delta)
+    if all(x in kv for x in ["d1_qua", "b_qua", "c_qua", "delta_qua"]):
+        d1_c6 = math.sqrt(kv["b_qua"]**2 + kv["c_qua"]**2 - 2*kv["b_qua"]*kv["c_qua"]*math.cos(math.radians(kv["delta_qua"])))
+        if abs(kv["d1_qua"] - d1_c6) > 0.1:
+            return False, "Mâu thuẫn: d1 không khớp với cạnh b, c và góc delta (r6)."
+
+    
+    # d2 nối đỉnh góc beta
     if all(x in kv for x in ["d2_qua", "a_qua", "b_qua", "beta_qua"]):
-        d2_c = math.sqrt(kv["a_qua"]**2 + kv["b_qua"]**2 - 2*kv["a_qua"]*kv["b_qua"]*math.cos(math.radians(kv["beta_qua"])))
-        if abs(kv["d2_qua"] - d2_c) > 0.1:
-            return False, "Mâu thuẫn giữa d2 và cặp cạnh (a, b) kèm góc beta."
+        d2_c7 = math.sqrt(kv["a_qua"]**2 + kv["b_qua"]**2 - 2*kv["a_qua"]*kv["b_qua"]*math.cos(math.radians(kv["beta_qua"])))
+        if abs(kv["d2_qua"] - d2_c7) > 0.1:
+            return False, "Mâu thuẫn: d2 không khớp với cạnh a, b và góc beta (r7)."
+
+    # d2 cũng phải khớp với phía bên kia (d, c và góc gamma)
+    if all(x in kv for x in ["d2_qua", "d_qua", "c_qua", "gamma_qua"]):
+        d2_c8 = math.sqrt(kv["d_qua"]**2 + kv["c_qua"]**2 - 2*kv["d_qua"]*kv["c_qua"]*math.cos(math.radians(kv["gamma_qua"])))
+        if abs(kv["d2_qua"] - d2_c8) > 0.1:
+            return False, "Mâu thuẫn: d2 không khớp với cạnh d, c và góc gamma (r8)."
 
     # 5. Kiểm tra Nửa chu vi và Diện tích (Bretschneider)
     if all(x in kv for x in ["a_qua", "b_qua", "c_qua", "d_qua", "p_qua"]):
