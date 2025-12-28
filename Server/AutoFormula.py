@@ -60,7 +60,7 @@ class SmartEquation:
             if result:
                 # result thường là một list [sol1, sol2, ...]
                 # Lấy nghiệm đầu tiên và chuyển sang giá trị số
-                sol = result[0]
+                sol = result[0] if result[0]>result[1] else result[1] # lấy nghiệm dương
                 
                 # Danh sách các từ khóa để nhận diện biến góc
                 angle_keywords = ['alpha', 'beta', 'delta', 'gamma', 'theta', 'phi']
