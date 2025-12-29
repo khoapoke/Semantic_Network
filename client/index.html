@@ -13,29 +13,48 @@
   </head>
   <body>
     <div class="app-container">
-      <!-- Header -->
+      <!-- ==================== HEADER ==================== -->
       <header class="header">
         <h1>Mạng Ngữ Nghĩa</h1>
         <p>Semantic Network Visualization</p>
       </header>
 
+      <!-- ==================== MAIN CONTENT ==================== -->
       <main class="main-content">
-        <!-- Left Panel - Controls -->
+        <!-- ========== LEFT PANEL - Controls ========== -->
         <aside class="control-panel">
+          <!-- Section: Chọn loại mạng -->
           <div class="panel-section">
             <h3>Chọn loại mạng ngữ nghĩa</h3>
+
+            <!-- 
+              NETWORK BUTTONS - Dễ dàng thêm mạng mới:
+              1. Thêm button với data-type="ten_mang"
+              2. Thêm data vào networkData trong index.js
+            -->
             <div class="network-selector">
+              <!-- Tam giác -->
               <button class="network-btn" data-type="triangle">
                 <span class="icon">△</span>
                 <span class="label">Tam giác</span>
               </button>
+
+              <!-- Tứ giác -->
               <button class="network-btn" data-type="quadrilateral">
                 <span class="icon">◇</span>
                 <span class="label">Tứ giác</span>
               </button>
+
+              <!-- TODO: Thêm mạng mới ở đây
+              <button class="network-btn" data-type="circle">
+                <span class="icon">○</span>
+                <span class="label">Hình tròn</span>
+              </button>
+              -->
             </div>
           </div>
 
+          <!-- Section: Nhập giá trị biến (ẩn cho đến khi chọn mạng) -->
           <div
             class="panel-section variables-section"
             id="variables-section"
@@ -45,78 +64,87 @@
             <p class="section-desc">
               Nhập giá trị đã biết (bỏ trống nếu chưa biết)
             </p>
+
+            <!-- Grid chứa các input biến - được tạo động bởi JS -->
             <div class="variables-grid" id="variables-grid"></div>
-            <button class="btn-primary" id="calculate-btn">
-              <span>⚡</span> Tính toán
-            </button>
+
+            <!-- Nút tính toán -->
+            <button class="btn-primary" id="calculate-btn">Tính toán</button>
           </div>
         </aside>
 
-        <!-- Center - Graph -->
-        <section class="graph-section">
-          <div class="graph-header">
-            <h3 id="graph-title">Chọn loại mạng ngữ nghĩa để xem đồ thị</h3>
-          </div>
-          <div class="graph-container">
-            <svg id="graph"></svg>
-            <div class="graph-placeholder" id="graph-placeholder">
-              <div class="placeholder-content">
-                <span class="placeholder-icon"></span>
-                <p>Chọn loại mạng ngữ nghĩa để hiển thị đồ thị</p>
+        <!-- ========== RIGHT AREA - Graph & Results ========== -->
+        <div class="content-area">
+          <!-- Graph Section -->
+          <section class="graph-section">
+            <div class="graph-header">
+              <h3 id="graph-title">Chọn loại mạng ngữ nghĩa để xem đồ thị</h3>
+            </div>
+            <div class="graph-container">
+              <svg id="graph"></svg>
+              <div class="graph-placeholder" id="graph-placeholder">
+                <div class="placeholder-content">
+                  <p>Chọn loại mạng ngữ nghĩa để hiển thị đồ thị</p>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="graph-legend">
-            <div class="legend-item">
-              <span class="legend-circle var"></span>
-              <span>Biến</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-rect formula"></span>
-              <span>Công thức</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Right Panel - Results -->
-        <aside class="result-panel" id="result-panel" style="display: none">
-          <div class="panel-section">
-            <h3>Kết quả tính toán</h3>
-
-            <!-- Active Variables Table -->
-            <div class="result-block">
-              <h4>Các biến được kích hoạt</h4>
-              <div id="active-list"></div>
-            </div>
-
-            <!-- Formulas Used -->
-            <div class="result-block">
-              <h4>Công thức đã sử dụng</h4>
-              <div id="formulas-used"></div>
-            </div>
-
-            <!-- Matrix Display -->
-            <div class="result-block">
-              <h4>Ma trận trạng thái</h4>
-              <div class="matrix-legend">
-                <span class="matrix-legend-item"
-                  ><span class="cell-sample inactive">0</span> Không liên
-                  quan</span
-                >
-                <span class="matrix-legend-item"
-                  ><span class="cell-sample unknown">-1</span> Chưa biết</span
-                >
-                <span class="matrix-legend-item"
-                  ><span class="cell-sample known">1</span> Đã biết</span
-                >
+            <div class="graph-legend">
+              <div class="legend-item">
+                <span class="legend-circle var"></span>
+                <span>Biến</span>
               </div>
-              <div id="matrix-table"></div>
+              <div class="legend-item">
+                <span class="legend-rect formula"></span>
+                <span>Công thức</span>
+              </div>
             </div>
-          </div>
-        </aside>
+          </section>
+
+          <!-- Result Section (hiển thị bên dưới đồ thị) -->
+          <section
+            class="result-section"
+            id="result-panel"
+            style="display: none"
+          >
+            <div class="result-header">
+              <h3>Kết quả tính toán</h3>
+            </div>
+
+            <div class="result-content">
+              <!-- Cột 1: Biến được kích hoạt -->
+              <div class="result-block">
+                <h4>Các biến được kích hoạt</h4>
+                <div id="active-list"></div>
+              </div>
+
+              <!-- Cột 2: Công thức đã sử dụng -->
+              <div class="result-block">
+                <h4>Công thức đã sử dụng</h4>
+                <div id="formulas-used"></div>
+              </div>
+
+              <!-- Cột 3: Ma trận trạng thái -->
+              <div class="result-block">
+                <h4>Ma trận trạng thái</h4>
+                <div class="matrix-legend">
+                  <span class="matrix-legend-item">
+                    <span class="cell-sample inactive">0</span> Không liên quan
+                  </span>
+                  <span class="matrix-legend-item">
+                    <span class="cell-sample unknown">-1</span> Chưa biết
+                  </span>
+                  <span class="matrix-legend-item">
+                    <span class="cell-sample known">1</span> Đã biết
+                  </span>
+                </div>
+                <div id="matrix-table"></div>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
 
-      <!-- Footer -->
+      <!-- ==================== FOOTER ==================== -->
       <footer class="footer">
         <p>Mạng ngữ nghĩa tam giác và tứ giác - Trí tuệ nhân tạo</p>
       </footer>

@@ -44,7 +44,7 @@ body {
 .main-content {
   flex: 1;
   display: grid;
-  grid-template-columns: 320px 1fr 380px;
+  grid-template-columns: 400px 1fr;
   gap: 1.5rem;
   padding: 1.5rem;
   max-width: 1800px;
@@ -53,14 +53,14 @@ body {
 }
 
 /* ===== Panel Styles ===== */
-.control-panel,
-.result-panel {
+.control-panel {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
   max-height: calc(100vh - 160px);
+  height: fit-content;
 }
 
 .panel-section {
@@ -88,12 +88,12 @@ body {
 
 /* ===== Network Selector ===== */
 .network-selector {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
 .network-btn {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -140,10 +140,10 @@ body {
 
 .variables-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
   margin-bottom: 1rem;
-  max-height: 400px;
+  max-height: 350px;
   overflow-y: auto;
   padding-right: 0.5rem;
 }
@@ -209,6 +209,12 @@ body {
 }
 
 /* ===== Graph Section ===== */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .graph-section {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -306,9 +312,50 @@ body {
   background: #10b981;
 }
 
+/* ===== Result Section (Below Graph) ===== */
+.result-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.result-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.result-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+.result-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
 /* ===== Result Panel ===== */
 .result-block {
-  margin-bottom: 1.5rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.result-block h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4f46e5;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
 }
 
 .result-block:last-child {
@@ -490,23 +537,33 @@ body {
 /* ===== Responsive ===== */
 @media (max-width: 1400px) {
   .main-content {
-    grid-template-columns: 280px 1fr 320px;
+    grid-template-columns: 350px 1fr;
+  }
+
+  .result-content {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1000px) {
   .main-content {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
   }
 
-  .control-panel,
-  .result-panel {
+  .control-panel {
     max-height: none;
   }
 
   .graph-container {
     min-height: 400px;
+  }
+
+  .result-content {
+    grid-template-columns: 1fr;
+  }
+
+  .network-selector {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
