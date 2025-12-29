@@ -1,4 +1,4 @@
-import { drawGraph } from "./Graph.js";
+import { drawGraph, animateActivation, resetGraphStyles, highlightKnownVariables } from "./Graph.js";
 import {
   renderActiveList,
   renderMatrix,
@@ -35,6 +35,8 @@ const networkData = {
       hb_tri: "Đường cao hb",
       hc_tri: "Đường cao hc",
     },
+    // Trường Calcu: chỉ hiện thị chuỗi minh họa cho người dùng
+    // phải để tên các biến phải có trong danh sách List mỗi công thức
     result: {
       r1: {
         Calcu: "α + β + γ = 180°",
@@ -187,6 +189,9 @@ function loadNetwork(type) {
   // Hide placeholder, show graph
   document.getElementById("graph-placeholder").style.display = "none";
 
+  // Reset previous graph styles
+  resetGraphStyles();
+
   // Draw graph
   const svg = d3.select("#graph");
   svg.selectAll("*").remove();
@@ -331,6 +336,9 @@ function displayResults(data, inputVars) {
   // Render matrix with variable names
   const varNames = networkData[currentNetwork].listVar;
   renderMatrix(data["Matrix"], varNames);
+
+  // Run animation on graph
+  animateActivation(inputVars, data["List_Active"]);
 
   // Scroll to results
   resultPanel.scrollIntoView({ behavior: "smooth" });
