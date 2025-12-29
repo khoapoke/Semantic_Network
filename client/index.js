@@ -1,4 +1,9 @@
-import { drawGraph, animateActivation, resetGraphStyles, highlightKnownVariables } from "./Graph.js";
+import {
+  drawGraph,
+  animateActivation,
+  resetGraphStyles,
+  highlightKnownVariables,
+} from "./Graph.js";
 import {
   renderActiveList,
   renderMatrix,
