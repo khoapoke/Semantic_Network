@@ -69,11 +69,11 @@ data=[
 
 
 lstVarableKnown=[
-    {"id":0,"name":"alpha_tri","value":60},
-    {"id":1,"name":"beta_tri","value":30},
+    {"id":0,"name":"alpha_tri","value":100},
+    #{"id":1,"name":"beta_tri","value":30},
     #{"id":2,"name":"delta_tri","value":90},
-    {"id":3,"name":"a_tri","value":20},
-    #{"id":4,"name":"b_tri","value":200}, #c=45.48
+    {"id":3,"name":"a_tri","value":5},
+    {"id":4,"name":"b_tri","value":12}, #c=45.48
     #{"id":5,"name":"c_tri","value":200}
     
 ]
