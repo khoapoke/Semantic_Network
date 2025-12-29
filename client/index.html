@@ -2,56 +2,126 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <title>Đồ thị công thức tam giác có hướng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mạng Ngữ Nghĩa - Semantic Network</title>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div class="input-panel">
-      <h2>Nhập công thức</h2>
-      <textarea id="formulas"> </textarea>
-      <!-- 
-        
-======= Triangle =======
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <h1>🔗 Mạng Ngữ Nghĩa</h1>
+        <p>Semantic Network Visualization</p>
+      </header>
 
-alpha_tri + beta_tri + delta_tri - pi=0
-a_tri/sin(alpha_tri)=b_tri/sin(beta_tri)
-b_tri/sin(beta_tri)=c_tri/sin(delta_tri)
-p_tri=(a_tri+b_tri+c_tri)/2
-s_tri=sqrt(p_tri*(p_tri-a_tri)*(p_tri-b_tri)*(p_tri-c_tri))
-s_tri=(ha_tri*a_tri)/2
-s_tri=(hb_tri*b_tri)/2
-s_tri=(hc_tri*c_tri)/2
+      <main class="main-content">
+        <!-- Left Panel - Controls -->
+        <aside class="control-panel">
+          <div class="panel-section">
+            <h3>📊 Chọn loại mạng ngữ nghĩa</h3>
+            <div class="network-selector">
+              <button class="network-btn" data-type="triangle">
+                <span class="icon">△</span>
+                <span class="label">Tam giác</span>
+              </button>
+              <button class="network-btn" data-type="quadrilateral">
+                <span class="icon">◇</span>
+                <span class="label">Tứ giác</span>
+              </button>
+            </div>
+          </div>
 
-======= Quadrilateral =======
+          <div
+            class="panel-section variables-section"
+            id="variables-section"
+            style="display: none"
+          >
+            <h3>📝 Nhập giá trị các biến</h3>
+            <p class="section-desc">
+              Nhập giá trị đã biết (bỏ trống nếu chưa biết)
+            </p>
+            <div class="variables-grid" id="variables-grid"></div>
+            <button class="btn-primary" id="calculate-btn">
+              <span>⚡</span> Tính toán
+            </button>
+          </div>
+        </aside>
 
-alpha_qua + beta_qua + delta_qua + gamma_qua- 2*pi=0
-p_qua=(a_qua+b_qua+c_qua+d_qua)/2
-s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((alpha_qua+delta_qua)/2),2))
-s_qua=sqrt((p_qua-a_qua)*(p_qua-b_qua)*(p_qua-c_qua)*(p_qua-d_qua) - a_qua*b_qua*c_qua*d_qua*pow(cos((beta_qua+gamma_qua)/2),2))
-d1_qua=sqrt(pow(a_qua,2)+pow(d_qua,2)-2*a_qua*d_qua*cos(alpha_qua))
-d1_qua=sqrt(pow(b_qua,2)+pow(c_qua,2)-2*b_qua*c_qua*cos(delta_qua))
-d2_qua=sqrt(pow(a_qua,2)+pow(b_qua,2)-2*a_qua*b_qua*cos(beta_qua))
-d2_qua=sqrt(pow(d_qua,2)+pow(c_qua,2)-2*d_qua*c_qua*cos(gamma_qua))
+        <!-- Center - Graph -->
+        <section class="graph-section">
+          <div class="graph-header">
+            <h3 id="graph-title">Chọn loại mạng ngữ nghĩa để xem đồ thị</h3>
+          </div>
+          <div class="graph-container">
+            <svg id="graph"></svg>
+            <div class="graph-placeholder" id="graph-placeholder">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">📈</span>
+                <p>Chọn loại mạng ngữ nghĩa để hiển thị đồ thị</p>
+              </div>
+            </div>
+          </div>
+          <div class="graph-legend">
+            <div class="legend-item">
+              <span class="legend-circle var"></span>
+              <span>Biến</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-rect formula"></span>
+              <span>Công thức</span>
+            </div>
+          </div>
+        </section>
 
+        <!-- Right Panel - Results -->
+        <aside class="result-panel" id="result-panel" style="display: none">
+          <div class="panel-section">
+            <h3>📋 Kết quả tính toán</h3>
 
+            <!-- Active Variables Table -->
+            <div class="result-block">
+              <h4>Các biến được kích hoạt</h4>
+              <div id="active-list"></div>
+            </div>
 
--->
-      <button id="drawBtn">Vẽ đồ thị</button>
-      <div class="input-varable"></div>
-      <button id="handleValue">Xử lý</button>
+            <!-- Formulas Used -->
+            <div class="result-block">
+              <h4>Công thức đã sử dụng</h4>
+              <div id="formulas-used"></div>
+            </div>
+
+            <!-- Matrix Display -->
+            <div class="result-block">
+              <h4>Ma trận trạng thái</h4>
+              <div class="matrix-legend">
+                <span class="matrix-legend-item"
+                  ><span class="cell-sample inactive">0</span> Không liên
+                  quan</span
+                >
+                <span class="matrix-legend-item"
+                  ><span class="cell-sample unknown">-1</span> Chưa biết</span
+                >
+                <span class="matrix-legend-item"
+                  ><span class="cell-sample known">1</span> Đã biết</span
+                >
+              </div>
+              <div id="matrix-table"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>💡 Mạng ngữ nghĩa tam giác và tứ giác - Trí tuệ nhân tạo</p>
+      </footer>
     </div>
 
-    <div class="graph-panel">
-      <svg id="graph"></svg>
-    </div>
-    <div class="data-panel">
-      <h2>Kết quả xử lý</h2>
-
-      <div id="active-list"></div>
-      <div id="matrix-table"></div>
-    </div>
-    <!-- load index.js as a module; it imports parser.js and d3helpers.js -->
     <script type="module" src="./index.js"></script>
   </body>
 </html>
